@@ -1,22 +1,22 @@
-# Flow Playground
+# Kodex 📚
 
-An interactive visualizer for Kotlin **StateFlow** and **SharedFlow**. Configure
-`replay`, `extraBufferCapacity`, `onBufferOverflow`, collectors and their speeds,
-then watch emissions flow through the buffer to collectors — with replay windows,
-conflation, back-pressure, drops and dedup all animated step by step.
+> Interactive Kotlin lessons — learn by watching concepts run, not just reading about them.
 
-Built to make the senior-interview questions ("why does StateFlow conflate?",
-"what does DROP_OLDEST guarantee?", "why does emit() suspend forever?") obvious
-by watching them happen.
+Kodex is a small web app for teaching tricky Kotlin/Android concepts through
+animated, configurable simulations. The first lesson visualizes **StateFlow** and
+**SharedFlow**: emissions flow through the buffer to collectors so you can *see*
+replay windows, conflation, back-pressure, drops and dedup as they happen.
 
-## Features
+> Heads up: this repo previously held a collection of DSA solutions in Kotlin.
+> That history is preserved on the **`dsa-archive`** branch.
 
-- **StateFlow & SharedFlow** with the full buffer model (capacity = replay + extraBufferCapacity).
-- **Overflow policies**: SUSPEND (back-pressure), DROP_OLDEST, DROP_LATEST.
-- **distinctUntilChanged** dedup, late-joining collectors, per-collector processing speed.
-- **8 built-in scenarios** covering conflation, the dedup trap, replay, back-pressure, and the suspend-forever gotcha.
-- **Live Kotlin codegen** of whatever you configure.
-- **Step / scrub / play** transport with a full event log.
+## Lessons
+
+| Lesson | What it teaches |
+|--------|-----------------|
+| **Flows** | StateFlow vs SharedFlow: `replay`, `extraBufferCapacity`, `onBufferOverflow` (SUSPEND / DROP_OLDEST / DROP_LATEST), `distinctUntilChanged`, conflation, late-joining collectors, back-pressure, and the suspend-forever gotcha. Includes 8 built-in scenarios and live Kotlin codegen. |
+
+More lessons (coroutines/structured concurrency, cold vs hot flows, recomposition) can drop in as additional modules.
 
 ## Run locally
 
@@ -29,36 +29,34 @@ Open the printed URL (default http://localhost:5173).
 
 ## Deploy to Vercel (free)
 
-The repo is a standard Vite app — Vercel detects it automatically.
+Standard Vite app — Vercel auto-detects it.
 
-**Option A — CLI**
+**CLI**
 
 ```bash
 npm i -g vercel
-vercel          # first run links/creates the project
-vercel --prod   # production deploy
+vercel --prod
 ```
 
-**Option B — GitHub**
+**GitHub import**
 
-1. Push this folder to a new GitHub repo.
-2. On vercel.com → *New Project* → import the repo.
-3. Framework preset: **Vite** (auto-detected). Build: `npm run build`, output: `dist`.
-4. Deploy.
+1. On vercel.com → *New Project* → import `siddharthjaswal/kodex`.
+2. Framework preset: **Vite** (auto). Build `npm run build`, output `dist`.
+3. Deploy → free `https://kodex-<hash>.vercel.app` domain.
 
-You get a free `https://<project>.vercel.app` domain immediately. Add a custom
-domain later under Project → Settings → Domains.
-
-## How the model works
+## How the Flows model works
 
 Time is discrete ("steps"). Each step the producer may emit, collectors may
-receive or finish processing, and the engine snapshots a frame. The simulation
-mirrors `kotlinx.coroutines` hot-flow semantics:
+receive or finish processing, and the engine snapshots a frame the UI replays.
+It mirrors `kotlinx.coroutines` hot-flow semantics:
 
-- New collectors start at the head of the replay window.
-- A slow collector that hasn't drained the buffer back-pressures the emitter
-  per `onBufferOverflow`.
-- `StateFlow` == `SharedFlow(replay = 1, onBufferOverflow = DROP_OLDEST)` +
-  `distinctUntilChanged` + a mandatory initial value, and `.value =` never suspends.
+- buffer capacity = `replay + extraBufferCapacity`
+- new collectors start at the head of the replay window
+- a slow collector that hasn't drained the buffer back-pressures the emitter per `onBufferOverflow`
+- `StateFlow` == `SharedFlow(replay = 1, DROP_OLDEST)` + `distinctUntilChanged` + a mandatory initial value, and `.value =` never suspends
 
-See `src/engine/simulate.ts`.
+See [`src/engine/simulate.ts`](src/engine/simulate.ts).
+
+## Stack
+
+Vite · React · TypeScript · framer-motion.

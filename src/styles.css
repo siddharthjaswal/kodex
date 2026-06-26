@@ -42,7 +42,8 @@ body {
   font-size: 26px; color: var(--accent);
   filter: drop-shadow(0 0 10px rgba(54, 197, 208, 0.5));
 }
-.topbar h1 { font-size: 17px; margin: 0; letter-spacing: 0.2px; }
+.topbar h1 { font-size: 17px; margin: 0; letter-spacing: 0.2px; display: flex; align-items: center; gap: 9px; }
+.lesson { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); background: rgba(54, 197, 208, 0.12); border: 1px solid rgba(54, 197, 208, 0.4); border-radius: 20px; padding: 2px 9px; }
 .topbar p { margin: 2px 0 0; color: var(--mute); font-size: 12.5px; }
 .topbar b { color: var(--text); font-weight: 600; }
 .ghlink { color: var(--mute); text-decoration: none; font-size: 13px; border: 1px solid var(--line2); padding: 6px 12px; border-radius: 8px; }

@@ -1,9 +1,9 @@
 {
-  "name": "flow-playground",
+  "name": "kodex",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Interactive StateFlow / SharedFlow simulator — watch emissions flow through buffers, replay caches and overflow policies.",
+  "description": "Kodex — interactive Kotlin lessons. Flows lesson: a StateFlow / SharedFlow simulator that animates emissions through buffers, replay caches and overflow policies.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

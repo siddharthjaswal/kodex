@@ -66,12 +66,12 @@ export default function App() {
         <div className="brand">
           <span className="logo">⟿</span>
           <div>
-            <h1>Flow Playground</h1>
-            <p>Watch Kotlin <b>StateFlow</b> &amp; <b>SharedFlow</b> emit, buffer, replay and drop.</p>
+            <h1>Kodex <span className="lesson">Flows</span></h1>
+            <p>Interactive Kotlin lessons. Watch <b>StateFlow</b> &amp; <b>SharedFlow</b> emit, buffer, replay and drop.</p>
           </div>
         </div>
-        <a className="ghlink" href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-shared-flow/" target="_blank" rel="noreferrer">
-          docs ↗
+        <a className="ghlink" href="https://github.com/siddharthjaswal/kodex" target="_blank" rel="noreferrer">
+          GitHub ↗
         </a>
       </header>
 
